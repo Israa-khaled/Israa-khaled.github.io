@@ -37,9 +37,9 @@ nav a:hover{text-decoration:underline}
 figure{margin:0}svg{display:block;width:100%;height:auto;touch-action:pan-y}
 svg text{font:500 17px "Red Hat Text",sans-serif;fill:#fff}
 .dev{cursor:pointer}.dev .ic{stroke:#fff;fill:var(--blue);stroke-width:2.5}.dev.on .ic{fill:var(--copper);stroke:var(--copper)}
-.steer{display:flex;align-items:center;gap:14px;font-weight:500}
-.steer input{flex:1;height:44px;margin:0;accent-color:var(--copper);cursor:pointer}
-.steer output{width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+.steer{display:grid;grid-template-columns:auto minmax(0,1fr) 4ch;align-items:center;gap:0 14px;font-weight:500}
+.steer input{width:100%;height:44px;margin:0;accent-color:var(--copper);cursor:pointer}
+.steer output{text-align:right;font-variant-numeric:tabular-nums}
 figcaption{font-size:14px;margin-top:4px;color:#dfe5ff}
 .proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(20px,4vw,56px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line)}
 .big{font-size:clamp(40px,6vw,68px);font-weight:800;color:var(--deep)}
@@ -85,10 +85,11 @@ li small{font-size:15px;color:var(--soft)}
 <g class="dev" data-a="-40"><rect class="ic" x="72" y="112" width="30" height="52" rx="6"/><path d="M82 156h10" stroke="#15182b" stroke-width="2.5"/><text x="87" y="98" text-anchor="middle"><tspan lang="en">Phone</tspan><tspan lang="fr">Mobile</tspan></text></g>
 <g class="dev" data-a="2"><rect class="ic" x="228" y="42" width="40" height="32" rx="5"/><path d="M248 42V28M240 28h16" stroke="#fff" stroke-width="2.5"/><circle cx="248" cy="58" r="6" fill="#15182b"/><text x="282" y="64"><tspan lang="en">Sensor</tspan><tspan lang="fr">Capteur</tspan></text></g>
 <g class="dev" data-a="42"><path class="ic" d="M372 158v-18l12-4 10-18h32l12 18 12 4v18z"/><circle cx="388" cy="160" r="7" fill="#15182b" stroke="#fff" stroke-width="2"/><circle cx="434" cy="160" r="7" fill="#15182b" stroke="#fff" stroke-width="2"/><text x="411" y="104" text-anchor="middle"><tspan lang="en">Car</tspan><tspan lang="fr">Voiture</tspan></text></g>
-<rect x="168" y="338" width="144" height="24" rx="4" fill="#15182b"/><g id="els" fill="#f2a071"></g>
-<text x="240" y="386" text-anchor="middle"><tspan lang="en">16-antenna array</tspan><tspan lang="fr">Réseau de 16 antennes</tspan></text>
+<rect id="arr" x="168" y="338" width="144" height="24" rx="4" fill="#15182b"/><g id="els" fill="#f2a071"></g>
+<text x="240" y="386" text-anchor="middle"><tspan lang="en" id="nen">16-antenna array</tspan><tspan lang="fr" id="nfr">Réseau de 16 antennes</tspan></text>
 </svg>
-<div class="steer"><label for="ang"><span lang="en">Steer the beam</span><span lang="fr">Orienter le faisceau</span></label><input id="ang" type="range" min="-60" max="60" value="-40"><output id="deg" for="ang"></output></div>
+<div class="steer"><label for="ang"><span lang="en">Steer the beam</span><span lang="fr">Orienter le faisceau</span></label><input id="ang" type="range" min="-60" max="60" value="-40"><output id="deg" for="ang"></output>
+<label for="cnt"><span lang="en">Antennas</span><span lang="fr">Antennes</span></label><input id="cnt" type="range" min="2" max="64" step="2" value="16"><output id="num" for="cnt"></output></div>
 <figcaption><span lang="en">Radiation pattern calculated live for half-wavelength antenna spacing.</span><span lang="fr">Diagramme de rayonnement calculé en direct, antennes espacées d'une demi-longueur d'onde.</span></figcaption>
 </figure>
 </div></div></header>
@@ -151,22 +152,26 @@ li small{font-size:15px;color:var(--soft)}
 
 <script>
 {
-const root=document.documentElement,$=i=>document.getElementById(i),N=16,rad=Math.PI/180;
+const root=document.documentElement,$=i=>document.getElementById(i),rad=Math.PI/180;
 const setLang=l=>{root.lang=l;try{localStorage.setItem('lang',l)}catch{}};
 let saved;try{saved=localStorage.getItem('lang')}catch{}
 if(saved==='fr')setLang('fr');
 $('lang').onclick=()=>setLang(root.lang==='fr'?'en':'fr');
-$('els').innerHTML=Array.from({length:N},(_,i)=>`<rect x="${174+i*8.4}" y="343" width="5" height="9"/>`).join('');
 // Array factor of a uniform linear array with half-wavelength spacing
-const af=(t,s)=>{const p=Math.PI*(Math.sin(t*rad)-Math.sin(s*rad))/2,d=N*Math.sin(p);return Math.abs(d)<1e-9?1:Math.abs(Math.sin(N*p)/d)};
-const devs=[...document.querySelectorAll('.dev')],ang=$('ang');
-const draw=()=>{const s=+ang.value;let d='M240 338';
-for(let t=-90;t<=90;t+=.5){const r=235*af(t,s);d+=`L${(240+r*Math.sin(t*rad)).toFixed(1)} ${(338-r*Math.cos(t*rad)).toFixed(1)}`}
+const af=(t,s,N)=>{const p=Math.PI*(Math.sin(t*rad)-Math.sin(s*rad))/2,d=N*Math.sin(p);return Math.abs(d)<1e-9?1:Math.abs(Math.sin(N*p)/d)};
+const devs=[...document.querySelectorAll('.dev')],ang=$('ang'),cnt=$('cnt');
+const drawArray=N=>{const p=Math.min(8.4,230/N),w=N*p+10,x=240-w/2;
+$('arr').setAttribute('x',x);$('arr').setAttribute('width',w);
+$('els').innerHTML=Array.from({length:N},(_,i)=>`<rect x="${(x+5+p*(i+.2)).toFixed(2)}" y="343" width="${(p*.6).toFixed(2)}" height="9"/>`).join('');
+$('nen').textContent=N+'-antenna array';$('nfr').textContent=`Réseau de ${N} antennes`;$('num').textContent=N};
+const draw=()=>{const s=+ang.value,N=+cnt.value;let d='M240 338';
+for(let i=-900;i<=900;i++){const t=i/10,r=235*af(t,s,N);d+=`L${(240+r*Math.sin(t*rad)).toFixed(1)} ${(338-r*Math.cos(t*rad)).toFixed(1)}`}
 $('lobe').setAttribute('d',d+'Z');$('deg').textContent=s+'°';
-devs.forEach(e=>e.classList.toggle('on',af(+e.dataset.a,s)>.7))};
+devs.forEach(e=>e.classList.toggle('on',af(+e.dataset.a,s,N)>.7))};
 ang.oninput=draw;
+cnt.oninput=()=>{drawArray(+cnt.value);draw()};
 devs.forEach(e=>e.onclick=()=>{ang.value=e.dataset.a;draw()});
-draw();
+drawArray(+cnt.value);draw();
 }
 </script>
 </body>
