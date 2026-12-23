@@ -15,9 +15,10 @@ sections:
       username: admin
       text: ""
       # Show a call-to-action button under your biography? (optional)
-      button:
-        text: Download CV
-        url: /uploads/CV_Israa.pdf
+      # Hidden until the new CV is ready: add the PDF to `static/uploads/`, then uncomment.
+      # button:
+      #   text: Download CV
+      #   url: /uploads/CV_Israa.pdf
     design:
       css_class: dark
       background:
