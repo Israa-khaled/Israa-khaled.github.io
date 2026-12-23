@@ -52,10 +52,11 @@ dt{font-weight:700}dd{margin:0;max-width:64ch}
 .two dl{margin:0;display:grid;gap:16px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}li span,li b{display:block}li span span{display:inline}
 li small{font-size:15px;color:var(--soft)}
+.certs{gap:0}.certs li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
 .pubs{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0}
 .pubs li{border-top:3px solid var(--deep);padding-top:14px}
 .note{font-size:15px;margin-top:28px;padding-top:16px;border-top:1px solid rgb(255 255 255/.35)}
-@media(max-width:760px){.two,.pubs,.proj{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two,.pubs,.proj{grid-template-columns:minmax(0,1fr)}.job,.certs li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}nav{gap:0 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -127,11 +128,22 @@ li small{font-size:15px;color:var(--soft)}
 
 <section class="band" id="skills"><div class="in two">
 <div><h2><span lang="en">Skills</span><span lang="fr">Compétences</span></h2>
-<dl lang="en"><div><dt>Wireless systems</dt><dd>5G/6G, massive MIMO, digital and hybrid beamforming, NOMA, channel modelling, resource allocation, wake-up radio</dd></div><div><dt>Simulation</dt><dd>MATLAB/Simulink, Python, Mathematica, NYUSIM, Monte Carlo methods</dd></div><div><dt>Programming</dt><dd>Python, C, C++, Git and GitHub</dd></div><div><dt>RF measurement</dt><dd>S-parameters, power bench, vector network analyser, spectrum analyser, evaluation board design in AutoCAD</dd></div><div><dt>Machine learning</dt><dd>Supervised learning certificate, DeepLearning.AI and Stanford Online (2025)</dd></div><div><dt>Languages</dt><dd>Arabic (native), French (fluent), English (full professional)</dd></div></dl>
-<dl lang="fr"><div><dt>Systèmes sans fil</dt><dd>5G/6G, MIMO massif, beamforming numérique et hybride, NOMA, modélisation de canal, allocation de ressources, radio de réveil</dd></div><div><dt>Simulation</dt><dd>MATLAB/Simulink, Python, Mathematica, NYUSIM, méthodes de Monte-Carlo</dd></div><div><dt>Programmation</dt><dd>Python, C, C++, Git et GitHub</dd></div><div><dt>Mesures RF</dt><dd>Paramètres S, banc de puissance, analyseur de réseau vectoriel, analyseur de spectre, conception de cartes d'évaluation sous AutoCAD</dd></div><div><dt>Apprentissage automatique</dt><dd>Certificat en apprentissage supervisé, DeepLearning.AI et Stanford Online (2025)</dd></div><div><dt>Langues</dt><dd>Arabe (langue maternelle), français (courant), anglais (professionnel complet)</dd></div></dl></div>
+<dl lang="en"><div><dt>Wireless systems</dt><dd>5G/6G, massive MIMO, digital and hybrid beamforming, NOMA, channel modelling, resource allocation, wake-up radio</dd></div><div><dt>Simulation</dt><dd>MATLAB/Simulink, Python, Mathematica, NYUSIM, Monte Carlo methods</dd></div><div><dt>Programming</dt><dd>Python, C, C++, Git and GitHub</dd></div><div><dt>RF measurement</dt><dd>S-parameters, power bench, vector network analyser, spectrum analyser, evaluation board design in AutoCAD</dd></div><div><dt>Machine learning</dt><dd>Supervised learning, regression and classification</dd></div><div><dt>Languages</dt><dd>Arabic (native), French (fluent), English (full professional)</dd></div></dl>
+<dl lang="fr"><div><dt>Systèmes sans fil</dt><dd>5G/6G, MIMO massif, beamforming numérique et hybride, NOMA, modélisation de canal, allocation de ressources, radio de réveil</dd></div><div><dt>Simulation</dt><dd>MATLAB/Simulink, Python, Mathematica, NYUSIM, méthodes de Monte-Carlo</dd></div><div><dt>Programmation</dt><dd>Python, C, C++, Git et GitHub</dd></div><div><dt>Mesures RF</dt><dd>Paramètres S, banc de puissance, analyseur de réseau vectoriel, analyseur de spectre, conception de cartes d'évaluation sous AutoCAD</dd></div><div><dt>Apprentissage automatique</dt><dd>Apprentissage supervisé, régression et classification</dd></div><div><dt>Langues</dt><dd>Arabe (langue maternelle), français (courant), anglais (professionnel complet)</dd></div></dl></div>
 <div><h2><span lang="en">Education</span><span lang="fr">Formation</span></h2>
 <ul lang="en"><li><b>PhD in Telecommunications</b><small>IMT Atlantique and Lebanese University, 2022</small></li><li><b>Research Master's in Networks, Telecommunications and Security</b><small>Lebanese University, 2018</small></li><li><b>Engineering degree in Electrical and Electronic Engineering</b><small>Lebanese University, 2018</small></li></ul>
 <ul lang="fr"><li><b>Doctorat en Télécommunications</b><small>IMT Atlantique et Université Libanaise, 2022</small></li><li><b>Master Recherche en Réseaux, Télécommunications et Sécurité</b><small>Université Libanaise, 2018</small></li><li><b>Diplôme d'ingénieur en Génie Électrique et Électronique</b><small>Université Libanaise, 2018</small></li></ul></div>
+</div></section>
+
+<section class="band" id="certificates" style="padding-top:0"><div class="in">
+<h2><span lang="en">Certificates</span><span lang="fr">Certificats</span></h2>
+<ul class="certs">
+<li><div><span lang="en">Nov 2026</span><span lang="fr">Nov. 2026</span></div><div><a href="https://courses.edx.org/certificates/e3f0e5b3130d4bb989289efdf8bc51e2"><b><span lang="en">Rhetoric: The Art of Persuasive Writing and Public Speaking</span><span lang="fr">Rhétorique : l'art de l'écriture persuasive et de la prise de parole en public</span></b></a><small>HarvardX (edX)</small></div></li>
+<li><div><span lang="en">Sept 2025</span><span lang="fr">Sept. 2025</span></div><div><a href="https://coursera.org/share/dc44462889548e038653ffbcc50c4a2b"><b><span lang="en">Programming with C++</span><span lang="fr">Programmation en C++</span></b></a><small>Simplilearn (Coursera)</small></div></li>
+<li><div><span lang="en">Aug 2025</span><span lang="fr">Août 2025</span></div><div><a href="https://www.credly.com/badges/5eaf4597-dc38-404a-95d1-946faac4ea07"><b><span lang="en">Git and GitHub Essentials</span><span lang="fr">Fondamentaux de Git et GitHub</span></b></a><small>IBM (Coursera)</small></div></li>
+<li><div><span lang="en">July 2025</span><span lang="fr">Juil. 2025</span></div><div><a href="https://www.coursera.org/account/accomplishments/verify/CZCJVQHT3JHX"><b><span lang="en">Standardisation &amp; Technology</span><span lang="fr">Normalisation et technologie</span></b></a><small><span lang="en">28DIGITAL, formerly EIT Digital (Coursera)</span><span lang="fr">28DIGITAL, anciennement EIT Digital (Coursera)</span></small></div></li>
+<li><div><span lang="en">Apr 2025</span><span lang="fr">Avr. 2025</span></div><div><a href="https://www.coursera.org/account/accomplishments/verify/O2F09GCZLA80"><b><span lang="en">Supervised Machine Learning: Regression and Classification</span><span lang="fr">Apprentissage automatique supervisé : régression et classification</span></b></a><small><span lang="en">DeepLearning.AI and Stanford Online (Coursera)</span><span lang="fr">DeepLearning.AI et Stanford Online (Coursera)</span></small></div></li>
+</ul>
 </div></section>
 
 <section class="band" id="publications" style="padding-top:0"><div class="in">
